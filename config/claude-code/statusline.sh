@@ -32,45 +32,70 @@ eval "$(echo "$input" | jq -r '
   @sh "RATE_5H_RESET=\(.rate_limits.five_hour.resets_at // 0)"
 ')"
 
+# Context is measured against the auto-compact window, not the model's full
+# window: since v2.1.336 Claude Code's `used_percentage` is relative to it
+# (default `auto` = ~400k on 1M-context models; full window if auto-compact is off).
+# The window is not in the JSON, so resolve it:
+#   1. CLAUDE_CODE_AUTO_COMPACT_WINDOW env var, if set
+#   2. derived from TOTAL_USED / used_percentage once the percentage is precise
+#      enough (>= 10%), snapped to the nearest 50k
+#   3. default: 400k on 1M-context models, else the full window
+SWEET_SPOT=200000  # community rule of thumb for "healthy" context, not official
+if [ -n "$CLAUDE_CODE_AUTO_COMPACT_WINDOW" ] && [ "$CLAUDE_CODE_AUTO_COMPACT_WINDOW" -gt 0 ] 2>/dev/null; then
+  WINDOW=$CLAUDE_CODE_AUTO_COMPACT_WINDOW
+  [ "$WINDOW" -le 1000 ] && WINDOW=$((WINDOW * 1000))  # bare 100..1000 means thousands
+elif [ "$CTX_PERCENT" -ge 10 ]; then
+  WINDOW=$(( (TOTAL_USED * 100 / CTX_PERCENT + 25000) / 50000 * 50000 ))
+elif [ "$CTX_SIZE" -ge 1000000 ]; then
+  WINDOW=400000
+else
+  WINDOW=$CTX_SIZE
+fi
+[ "$WINDOW" -gt "$CTX_SIZE" ] && WINDOW=$CTX_SIZE
+[ "$WINDOW" -le 0 ] && WINDOW=200000
+[ "$CTX_PERCENT" -eq 0 ] && CTX_PERCENT=$((TOTAL_USED * 100 / WINDOW))
+
 # Clamp context percentage
 [ "$CTX_PERCENT" -gt 100 ] 2>/dev/null && CTX_PERCENT=100
 [ "$CTX_PERCENT" -lt 0 ] 2>/dev/null && CTX_PERCENT=0
 
 # Format tokens to human readable (1000 -> 1k, 1000000 -> 1M)
+# Pure bash arithmetic: `bc` is not shipped with Git for Windows.
 fmt_tokens() {
-  local n=$1
-  if [ "$n" -ge 1000000 ]; then
-    printf "%.1fM" "$(echo "scale=1; $n/1000000" | bc)"
-  elif [ "$n" -ge 1000 ]; then
-    printf "%.1fk" "$(echo "scale=1; $n/1000" | bc)"
-  else
-    echo "$n"
+  local n=$1 unit div dec
+  if [ "$n" -ge 1000000 ]; then unit=M div=1000000
+  elif [ "$n" -ge 1000 ]; then unit=k div=1000
+  else printf "%d" "$n"; return
+  fi
+  dec=$((n % div * 10 / div))
+  if [ "$dec" -eq 0 ]; then printf "%d%s" "$((n / div))" "$unit"
+  else printf "%d.%d%s" "$((n / div))" "$dec" "$unit"
   fi
 }
 
 USED_FMT=$(fmt_tokens "$TOTAL_USED")
-SIZE_FMT=$(fmt_tokens "$CTX_SIZE")
+SIZE_FMT=$(fmt_tokens "$WINDOW")
 
 # Clean model name (remove context info like "1M context")
 MODEL=$(echo "$MODEL" | sed 's/ *([^)]*context)//g')
 
-# Progress bar with color based on usage
-BAR_WIDTH=10
-FILLED=$((CTX_PERCENT * BAR_WIDTH / 100))
-[ "$CTX_PERCENT" -gt 0 ] && [ "$FILLED" -eq 0 ] && FILLED=1
-EMPTY=$((BAR_WIDTH - FILLED))
-
-if [ "$CTX_PERCENT" -ge 80 ]; then
-  BAR_COLOR="$ERROR"
-elif [ "$CTX_PERCENT" -ge 50 ]; then
-  BAR_COLOR="$ACCENT"
-else
-  BAR_COLOR="$WHITE"
-fi
+# Progress line scaled to the auto-compact window:
+#   gray = free, gold = used up to SWEET_SPOT, red = used past SWEET_SPOT
+BAR_WIDTH=20
+FILLED=$((TOTAL_USED * BAR_WIDTH / WINDOW))
+[ "$TOTAL_USED" -gt 0 ] && [ "$FILLED" -eq 0 ] && FILLED=1
+[ "$FILLED" -gt "$BAR_WIDTH" ] && FILLED=$BAR_WIDTH
+MARK=-1
+[ "$SWEET_SPOT" -lt "$WINDOW" ] && MARK=$((SWEET_SPOT * BAR_WIDTH / WINDOW))
 
 BAR=""
-[ "$FILLED" -gt 0 ] && printf -v FILL "%${FILLED}s" && BAR="${BAR_COLOR}${FILL// /▓}"
-[ "$EMPTY" -gt 0 ] && printf -v PAD "%${EMPTY}s" && BAR+="${MUTED}${PAD// /░}"
+for ((i = 0; i < BAR_WIDTH; i++)); do
+  if [ "$i" -lt "$FILLED" ]; then
+    if [ "$MARK" -ge 0 ] && [ "$i" -ge "$MARK" ]; then BAR+="${ERROR}━"; else BAR+="${ACCENT}━"; fi
+  else
+    BAR+="${MUTED}─"
+  fi
+done
 BAR+="${NC}"
 
 # Directory name (basename only)
