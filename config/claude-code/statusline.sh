@@ -80,7 +80,7 @@ SIZE_FMT=$(fmt_tokens "$WINDOW")
 MODEL=$(echo "$MODEL" | sed 's/ *([^)]*context)//g')
 
 # Progress line scaled to the auto-compact window:
-#   gray = free, gold = used up to SWEET_SPOT, red = used past SWEET_SPOT
+#   gray = free, blue = used up to SWEET_SPOT, gold = used past SWEET_SPOT
 BAR_WIDTH=20
 FILLED=$((TOTAL_USED * BAR_WIDTH / WINDOW))
 [ "$TOTAL_USED" -gt 0 ] && [ "$FILLED" -eq 0 ] && FILLED=1
@@ -91,7 +91,7 @@ MARK=-1
 BAR=""
 for ((i = 0; i < BAR_WIDTH; i++)); do
   if [ "$i" -lt "$FILLED" ]; then
-    if [ "$MARK" -ge 0 ] && [ "$i" -ge "$MARK" ]; then BAR+="${ERROR}━"; else BAR+="${ACCENT}━"; fi
+    if [ "$MARK" -ge 0 ] && [ "$i" -ge "$MARK" ]; then BAR+="${ACCENT}━"; else BAR+="${COBALT}━"; fi
   else
     BAR+="${MUTED}─"
   fi
@@ -127,7 +127,9 @@ LINE+="${BAR} ${WHITE}${CTX_PERCENT}%${NC}"
 LINE+=" ${MUTED}(${USED_FMT}/${SIZE_FMT})${NC}"
 # Rate limit with reset time
 RATE_STR="${WHITE}  ${RATE_5H}%${NC}"
-if [ "$RATE_5H_RESET" -gt 0 ] 2>/dev/null; then
+# Reset time is noise at low usage: only show it from RESET_THRESHOLD% on
+RESET_THRESHOLD=70
+if [ "$RATE_5H" -ge "$RESET_THRESHOLD" ] && [ "$RATE_5H_RESET" -gt 0 ] 2>/dev/null; then
   NOW=$(date +%s)
   REMAINING=$((RATE_5H_RESET - NOW))
   if [ "$REMAINING" -gt 0 ]; then
