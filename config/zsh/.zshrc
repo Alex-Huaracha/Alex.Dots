@@ -17,17 +17,22 @@ else
 fi
 
 # -------------------------------------------
+# Completion
+# -------------------------------------------
+# Homebrew-installed completions (git, gh, etc.)
+if [[ -n "$HOMEBREW_PREFIX" ]]; then
+    FPATH="$HOMEBREW_PREFIX/share/zsh/site-functions:$FPATH"
+fi
+autoload -Uz compinit && compinit
+
+# -------------------------------------------
 # Zsh Plugins
 # -------------------------------------------
 # Autosuggestions (suggests commands as you type)
 if [[ -f "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
     source "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"
 fi
-
-# Syntax highlighting (colors for valid/invalid commands)
-if [[ -f "$HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
-    source "$HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-fi
+# zsh-syntax-highlighting is sourced at the very end (it must be last)
 
 # -------------------------------------------
 # fnm (Fast Node Manager)
@@ -123,16 +128,26 @@ alias nrb="npm run build"
 alias nrt="npm run test"
 
 # -------------------------------------------
+# PATH
+# -------------------------------------------
+# opencode (Linux/WSL only)
+if [[ "$OSTYPE" != "darwin"* ]]; then
+    export PATH="$HOME/.opencode/bin:$PATH"
+fi
+
+# Claude Code
+export PATH="$HOME/.local/bin:$PATH"
+
+# -------------------------------------------
 # Local Configuration (not tracked in git)
 # -------------------------------------------
 if [[ -f "$HOME/.zshrc.local" ]]; then
     source "$HOME/.zshrc.local"
 fi
 
-# opencode (Linux/WSL only)
-if [[ "$OSTYPE" != "darwin"* ]]; then
-    export PATH=/home/alex/.opencode/bin:$PATH
+# -------------------------------------------
+# Syntax highlighting (must be sourced last)
+# -------------------------------------------
+if [[ -f "$HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
+    source "$HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
-
-# Claude Code
-export PATH="$HOME/.local/bin:$PATH"
