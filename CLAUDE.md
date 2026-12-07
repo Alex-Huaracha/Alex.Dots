@@ -30,7 +30,6 @@ All configs live under `config/` and get symlinked to their expected locations b
 | `config/tmux/keybindings.conf` | `~/.config/tmux/keybindings.conf` |
 | `config/lazygit/config.yml` | `~/.config/lazygit/config.yml` (macOS: `~/Library/Application Support/lazygit/config.yml`) |
 | `config/ghostty/config` | `~/.config/ghostty/config` (macOS only) |
-| `config/wezterm/wezterm.lua` | `~/.wezterm.lua` (non-macOS only) |
 | `config/claude-code/statusline.sh` | `~/.claude/statusline.sh` |
 
 Claude Code's `settings.json` and global `CLAUDE.md` are managed by `gentle-ai` in `~/.claude` and are intentionally NOT tracked here — only `statusline.sh` (which gentle-ai does not provide) lives in this repo.

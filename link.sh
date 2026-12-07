@@ -95,11 +95,6 @@ create_symlinks() {
         link "$DOTFILES_DIR/config/ghostty/config" "$HOME/.config/ghostty/config"
     fi
 
-    # wezterm: Windows/WSL/Linux only
-    if [[ "$OS" != "macos" ]]; then
-        link "$DOTFILES_DIR/config/wezterm/wezterm.lua" "$HOME/.wezterm.lua"
-    fi
-
     # Claude Code — only statusline.sh; settings.json and CLAUDE.md are
     # owned by gentle-ai and live in ~/.claude, not here.
     link "$DOTFILES_DIR/config/claude-code/statusline.sh"  "$HOME/.claude/statusline.sh"

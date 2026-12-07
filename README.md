@@ -10,7 +10,6 @@ Personal config files for macOS and Linux/WSL. Just configs — one script to sy
 | Starship | Cross-shell prompt |
 | Neovim | LazyVim-based config |
 | Tmux | Terminal multiplexer (prefix: `Ctrl+a`) |
-| WezTerm | Terminal emulator (Linux/WSL) |
 | Ghostty | Terminal emulator (macOS) |
 | Lazygit | Git TUI |
 | Git | Shared settings (`.gitconfig.local`) |
@@ -36,7 +35,6 @@ config/
   starship/     # starship.toml
   nvim/         # LazyVim config (plugins, keymaps, options)
   tmux/         # tmux.conf + keybindings.conf
-  wezterm/      # wezterm.lua (Linux/WSL)
   ghostty/      # config (macOS)
   lazygit/      # config.yml
   git/          # .gitconfig.local
