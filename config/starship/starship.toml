@@ -1,134 +1,81 @@
 # Timeout for commands (ms)
-command_timeout = 3600000
+command_timeout = 2000
 
 # Newline between prompts
 add_newline = true
 
 # Palette
-palette = "catppuccin_mocha"
+palette = "blade_liger"
 
 # Prompt Format
 format = """\
 ($directory)\
-$os\
 $git_branch\
 $git_status\
 $fill\
 $nodejs\
-$rust\
-$golang\
-$php\
-$bun\
-$java\
-$c\
-$conda\
-$zig\
-$cmd_duration\
-$time\
+$python\
 \n$character\
 """
 
 [fill]
 symbol = ' '
 
-# Palette Catpuccin mocha
-[palettes.catppuccin_mocha]
-rosewater = "#f5e0dc"
-flamingo = "#f2cdcd"
-pink = "#f5c2e7"
-mauve = "#cba6f7"
-red = "#f38ba8"
-maroon = "#eba0ac"
-peach = "#fab387"
-yellow = "#f9e2af"
-green = "#a6e3a1"
-teal = "#94e2d5"
-sky = "#89dceb"
-sapphire = "#74c7ec"
-blue = "#89b4fa"
-lavender = "#b4befe"
-text = "#cdd6f4"
-subtext1 = "#bac2de"
-subtext0 = "#a6adc8"
-overlay2 = "#9399b2"
-overlay1 = "#7f849c"
-overlay0 = "#6c7086"
-surface2 = "#585b70"
-surface1 = "#45475a"
-surface0 = "#313244"
-base = "#1e1e2e"
-mantle = "#181825"
-crust = "#11111b"
+# Colors of Van's Blade Liger (Zoids: Chaotic Century)
+#   blue  = armor          gold  = laser blades / gold feet
+#   white = armor accents  gray  = frame
+#   black = frame          red / green = errors and classic git colors
+[palettes.blade_liger]
+blue = "#2E86FF"
+gold = "#F2B931"
+white = "#E6ECF5"
+gray = "#7D879A"
+black = "#1B1F2A"
+red = "#F85149"
+green = "#3FB950"
 
 # Character (prompt symbol)
 [character]
-success_symbol = "[ ](fg:green)"
-error_symbol = "[ ](fg:red)"
-vimcmd_symbol = "[N](bold red)"
-vimcmd_replace_one_symbol = "[R](bold peach)"
-vimcmd_visual_symbol = "[V](bold mauve)"
-
-[username]
-style_user = 'bold blue'
-style_root = 'bold red'
-format = '[󱗞 $user](fg:$style) '
-disabled = false
-show_always = true
+success_symbol = "[](fg:white)"
+error_symbol = "[](fg:red)"
 
 [directory]
 format = "[$path](bold $style)[$read_only]($read_only_style) "
-truncation_length = 2
+truncation_length = 3
 style = "fg:blue"
 read_only_style = "fg:blue"
 before_repo_root_style = "fg:blue"
 truncation_symbol = "…/"
 truncate_to_repo = true
-read_only = "  "
-
-[directory.substitutions]
-"Documents" = "󰈙 "
-"Downloads" = " "
-"Music" = " "
-"Pictures" = " "
-#"work" = " "
-
-[cmd_duration]
-format = " took [ $duration]($style) "
-style = "bold fg:yellow"
-min_time = 500
+read_only = " "
 
 [git_branch]
-format = "-> [$symbol$branch]($style) "
-style = "bold fg:mauve"
+format = "[|](fg:gray) [$symbol$branch]($style) "
+style = "fg:gold"
 symbol = " "
 
+# Classic git colors: green = staged, red = unstaged/untracked
 [git_status]
-style = "bold red"
+style = "fg:gray"
 format = '([$all_status$ahead_behind]($style) )'
-conflicted = "="
+conflicted = "[=](fg:red)"
 ahead = "⇡${count}"
 behind = "⇣${count}"
 diverged = "⇕⇡${ahead_count}⇣${behind_count}"
-untracked = "?${count}"
+untracked = "[?${count}](fg:red)"
 stashed = "S"
-modified = "!${count}"
-staged = "+${count}"
-renamed = "»${count}"
-deleted = "x${count}"
-
-[bun]
-version_format = "$raw"
-format = '[[ $symbol ($version) ](fg:text)]($style)'
-disabled = false
+modified = "[!${count}](fg:red)"
+staged = "[+${count}](fg:green)"
+renamed = "[»${count}](fg:green)"
+deleted = "[x${count}](fg:red)"
 
 [nodejs]
-symbol = " "
-format = '[[ $symbol ($version) ](fg:green)]($style)'
+symbol = " "
+format = '[[ $symbol ($version) ](fg:gray)]($style)'
 
-[time]
-disabled = false
-time_format = "%R"
-format = '[[   $time ](fg:subtext0)]($style)'
+[python]
+symbol = " "
+format = '[[ $symbol ($version)( \($virtualenv\)) ](fg:gray)]($style)'
 
 # Disabled modules (for performance)
 [aws]
