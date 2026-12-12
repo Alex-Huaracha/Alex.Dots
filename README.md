@@ -20,12 +20,17 @@ Personal config files for macOS and Linux/WSL. Just configs — one script to sy
 ```bash
 git clone https://github.com/<your-user>/Alex.Dots.git
 cd Alex.Dots
-./link.sh
+./link.sh --dry-run   # preview what would change
+./link.sh             # apply
 ```
 
-`link.sh` symlinks every config to where its app expects it (`~/.zshrc`, `~/.config/nvim/`, etc.). It only creates symlinks — it does not install packages, plugins, or runtimes. Existing files are backed up with a timestamp before linking. It is idempotent, so you can re-run it anytime.
+`link.sh` symlinks every config to where its app expects it (`~/.zshrc`, `~/.config/nvim/`, etc.). It only creates symlinks — it does not install packages, plugins, or runtimes. Existing files are backed up with a timestamp before linking; a symlink pointing somewhere else is reported (with its old target) before being replaced. Targets already linked are left alone, so you can re-run it anytime.
 
 The tools themselves (zsh, neovim, tmux, starship, lazygit, …) you install however you like on each machine.
+
+## Machine-specific shell config
+
+`~/.zshrc` is a symlink into this repo, so when an installer (nvm, bun, conda, …) appends lines to it, they land in the repo as uncommitted changes. Move those lines to `~/.zshrc.local` (untracked, sourced at the end of `.zshrc`). `link.sh` creates an empty one if it does not exist.
 
 ## Structure
 

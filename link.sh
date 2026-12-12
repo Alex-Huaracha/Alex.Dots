@@ -5,7 +5,8 @@
 # ============================================
 # Links every config in this repo to where its app expects it.
 # Idempotent: existing files are backed up with a timestamp first.
-# Usage: ./link.sh
+# Usage: ./link.sh [--dry-run]
+#   --dry-run  Print what would change without touching anything
 # ============================================
 
 set -e
@@ -20,6 +21,19 @@ info()    { echo -e "${BLUE}[INFO]${NC} $1"; }
 success() { echo -e "${GREEN}[OK]${NC} $1"; }
 warn()    { echo -e "${YELLOW}[WARN]${NC} $1"; }
 error()   { echo -e "${RED}[ERROR]${NC} $1"; exit 1; }
+dry()     { echo -e "${YELLOW}[DRY]${NC} $1"; }
+
+# ============================================
+# Parse flags
+# ============================================
+DRY_RUN=false
+for arg in "$@"; do
+    case "$arg" in
+        --dry-run|-n) DRY_RUN=true ;;
+        -h|--help)    echo "Usage: ./link.sh [--dry-run]"; exit 0 ;;
+        *)            error "Unknown option: $arg" ;;
+    esac
+done
 
 # ============================================
 # Where this repo lives
@@ -45,29 +59,45 @@ detect_os() {
 }
 
 # ============================================
-# Back up a real file/dir, or remove a stale symlink
-# ============================================
-backup_if_exists() {
-    local target="$1"
-    if [[ -e "$target" && ! -L "$target" ]]; then
-        local backup="${target}.backup.$(date +%Y%m%d%H%M%S)"
-        warn "Backing up $target -> $backup"
-        mv "$target" "$backup"
-    elif [[ -L "$target" ]]; then
-        rm "$target"
-    fi
-}
-
-# ============================================
 # Link a source in this repo to a target path
+#   - already a symlink to src    -> skip
+#   - symlink pointing elsewhere  -> warn with its old target, replace
+#   - real file/dir               -> back up with a timestamp, replace
 # ============================================
 link() {
     local src="$1"
     local dst="$2"
-    mkdir -p "$(dirname "$dst")"
-    backup_if_exists "$dst"
-    ln -sf "$src" "$dst"
-    success "Linked $(basename "$dst")"
+
+    if [[ -L "$dst" ]]; then
+        local current
+        current="$(readlink "$dst")"
+        if [[ "$current" == "$src" ]]; then
+            success "Already linked: $dst"
+            return
+        fi
+        warn "$dst pointed to $current (replacing)"
+        if $DRY_RUN; then
+            dry "Remove symlink $dst"
+        else
+            rm "$dst"
+        fi
+    elif [[ -e "$dst" ]]; then
+        local backup="${dst}.backup.$(date +%Y%m%d%H%M%S)"
+        if $DRY_RUN; then
+            dry "Back up $dst -> $backup"
+        else
+            warn "Backing up $dst -> $backup"
+            mv "$dst" "$backup"
+        fi
+    fi
+
+    if $DRY_RUN; then
+        dry "Link $dst -> $src"
+    else
+        mkdir -p "$(dirname "$dst")"
+        ln -s "$src" "$dst"
+        success "Linked $dst"
+    fi
 }
 
 # ============================================
@@ -105,20 +135,50 @@ create_symlinks() {
 # (your name/email stay in ~/.gitconfig, untracked)
 # ============================================
 link_git_include() {
-    if [[ ! -f "$HOME/.gitconfig" ]] || ! grep -q "gitconfig.local" "$HOME/.gitconfig" 2>/dev/null; then
+    if [[ -f "$HOME/.gitconfig" ]] && grep -q "gitconfig.local" "$HOME/.gitconfig"; then
+        success "~/.gitconfig already includes .gitconfig.local"
+    elif $DRY_RUN; then
+        dry "Add .gitconfig.local include to ~/.gitconfig"
+    else
         printf '[include]\n    path = ~/.gitconfig.local\n' >> "$HOME/.gitconfig"
         success "Added .gitconfig.local include to ~/.gitconfig"
+    fi
+}
+
+# ============================================
+# Create an empty ~/.zshrc.local if missing.
+# ~/.zshrc is a symlink into this repo, so anything an installer
+# (nvm, bun, conda, ...) appends to it lands in the repo. Machine-specific
+# lines belong in ~/.zshrc.local instead, which .zshrc sources at the end.
+# ============================================
+ensure_zshrc_local() {
+    local f="$HOME/.zshrc.local"
+    if [[ -e "$f" ]]; then
+        success "~/.zshrc.local exists"
+    elif $DRY_RUN; then
+        dry "Create $f"
     else
-        success "~/.gitconfig already includes .gitconfig.local"
+        cat > "$f" <<'EOF'
+# ~/.zshrc.local — machine-specific config (not tracked in Alex.Dots).
+# Sourced at the end of ~/.zshrc. If an installer appends lines to
+# ~/.zshrc (a symlink into the repo), move them here.
+EOF
+        success "Created ~/.zshrc.local"
     fi
 }
 
 main() {
+    $DRY_RUN && info "Dry run: nothing will be changed"
     detect_os
     create_symlinks
     link_git_include
+    ensure_zshrc_local
     echo ""
-    success "Done. Restart your terminal to apply."
+    if $DRY_RUN; then
+        success "Dry run complete. Run without --dry-run to apply."
+    else
+        success "Done. Restart your terminal to apply."
+    fi
 }
 
-main "$@"
+main
