@@ -18,16 +18,13 @@ font-size = 12
 
 background = 06080f
 background-opacity = 0.75
-background-blur-radius = 20
+background-blur = 20
 
-window-decoration = true
 window-padding-color = extend
 window-step-resize = false
 window-padding-balance = true
 window-height = 100
 window-width = 100
-
-gtk-tabs-location = hidden
 
 
 # ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -56,7 +53,6 @@ keybind = alt+right=unbind
 # keybind = ctrl+shift+l=resize_split:right,10
 
 # Miscellaneous
-keybind = cmd+k=clear_screen
 keybind = shift+enter=text:\x1b\r
 
 # Open file with nvim (write 'nvim' first, then use this keybinding)
