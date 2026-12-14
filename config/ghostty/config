@@ -16,15 +16,6 @@ font-size = 12
 # │                                    WINDOW                                    │
 # └──────────────────────────────────────────────────────────────────────────────┘
 
-# Background
-background = 06080f
-background-opacity = 0.75
-background-blur = 20
-
-# Padding
-window-padding-color = extend
-window-padding-balance = true
-
 # Size
 window-width = 100
 window-height = 100
