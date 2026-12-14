@@ -1,11 +1,11 @@
 # ╔══════════════════════════════════════════════════════════════════════════════╗
-# ║                            ALEX.DOTS - GHOSTTY                              ║
-# ║                          Optimized for Neovim                               ║
+# ║                             ALEX.DOTS - GHOSTTY                              ║
+# ║                             Optimized for Neovim                             ║
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
 
 # ┌──────────────────────────────────────────────────────────────────────────────┐
-# │                                   FONT                                       │
+# │                                     FONT                                     │
 # └──────────────────────────────────────────────────────────────────────────────┘
 
 font-family = JetBrainsMono Nerd Font
@@ -13,22 +13,26 @@ font-size = 12
 
 
 # ┌──────────────────────────────────────────────────────────────────────────────┐
-# │                                  WINDOW                                      │
+# │                                    WINDOW                                    │
 # └──────────────────────────────────────────────────────────────────────────────┘
 
+# Background
 background = 06080f
 background-opacity = 0.75
 background-blur = 20
 
+# Padding
 window-padding-color = extend
-window-step-resize = false
 window-padding-balance = true
-window-height = 100
+
+# Size
 window-width = 100
+window-height = 100
+window-step-resize = false
 
 
 # ┌──────────────────────────────────────────────────────────────────────────────┐
-# │                            INPUT / KEYBINDINGS                               │
+# │                             INPUT / KEYBINDINGS                              │
 # └──────────────────────────────────────────────────────────────────────────────┘
 
 # macOS Alt key fix
@@ -41,19 +45,17 @@ keybind = alt+right=unbind
 # keybind = alt+d=new_split:down
 
 # Split Navigation
-# keybind = alt+k=goto_split:up
-# keybind = alt+j=goto_split:down
 # keybind = alt+h=goto_split:left
+# keybind = alt+j=goto_split:down
+# keybind = alt+k=goto_split:up
 # keybind = alt+l=goto_split:right
 
 # Split Resize
-# keybind = ctrl+shift+j=resize_split:up,10
-# keybind = ctrl+shift+k=resize_split:down,10
 # keybind = ctrl+shift+h=resize_split:left,10
+# keybind = ctrl+shift+j=resize_split:down,10
+# keybind = ctrl+shift+k=resize_split:up,10
 # keybind = ctrl+shift+l=resize_split:right,10
 
 # Miscellaneous
 keybind = shift+enter=text:\x1b\r
-
-# Open file with nvim (write 'nvim' first, then use this keybinding)
 keybind = alt+s=write_screen_file:paste
