@@ -30,6 +30,13 @@ window-width = 100
 window-height = 100
 window-step-resize = false
 
+# Titlebar
+macos-titlebar-style = tabs
+
+# Behavior
+mouse-hide-while-typing = true
+confirm-close-surface = false
+
 
 # ┌──────────────────────────────────────────────────────────────────────────────┐
 # │                             INPUT / KEYBINDINGS                              │
@@ -41,20 +48,20 @@ keybind = alt+left=unbind
 keybind = alt+right=unbind
 
 # Split Management
-# keybind = alt+v=new_split:right
-# keybind = alt+d=new_split:down
+keybind = alt+v=new_split:right
+keybind = alt+d=new_split:down
 
 # Split Navigation
-# keybind = alt+h=goto_split:left
-# keybind = alt+j=goto_split:down
-# keybind = alt+k=goto_split:up
-# keybind = alt+l=goto_split:right
+keybind = alt+h=goto_split:left
+keybind = alt+j=goto_split:down
+keybind = alt+k=goto_split:up
+keybind = alt+l=goto_split:right
 
 # Split Resize
-# keybind = ctrl+shift+h=resize_split:left,10
-# keybind = ctrl+shift+j=resize_split:down,10
-# keybind = ctrl+shift+k=resize_split:up,10
-# keybind = ctrl+shift+l=resize_split:right,10
+keybind = ctrl+shift+h=resize_split:left,10
+keybind = ctrl+shift+j=resize_split:down,10
+keybind = ctrl+shift+k=resize_split:up,10
+keybind = ctrl+shift+l=resize_split:right,10
 
 # Miscellaneous
 keybind = shift+enter=text:\x1b\r
