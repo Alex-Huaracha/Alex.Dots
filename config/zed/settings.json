@@ -1,11 +1,8 @@
-// ╔══════════════════════════════════════════════════════════════════════════════╗
-// ║                               ALEX.DOTS - ZED                                ║
-// ║                Only overrides; everything else is Zed default                ║
-// ╚══════════════════════════════════════════════════════════════════════════════╝
-//
+// Alex.Dots - Zed
+// Only overrides; everything else is Zed default.
 // See all defaults: command palette -> `zed: open default settings`
 {
-  // ── Editor (the terminal inherits this font and size) ─────────────────────────
+  // --- Editor (the terminal inherits this font and size) ---
   "vim_mode": true,
   "buffer_font_family": "JetBrainsMono Nerd Font",
   "buffer_font_size": 12,
@@ -13,14 +10,14 @@
     "calt": true
   },
 
-  // ── Theme ─────────────────────────────────────────────────────────────────────
+  // --- Theme ---
   "theme": {
     "mode": "dark",
     "light": "Ayu Light",
     "dark": "Ayu Dark"
   },
 
-  // ── Layout ────────────────────────────────────────────────────────────────────
+  // --- Layout ---
   "project_panel": {
     "dock": "left"
   },
@@ -28,16 +25,16 @@
     "dock": "right"
   },
 
-  // ── AI ────────────────────────────────────────────────────────────────────────
+  // --- AI ---
   "disable_ai": true,
 
-  // ── Privacy ───────────────────────────────────────────────────────────────────
+  // --- Privacy ---
   "telemetry": {
     "diagnostics": false,
     "metrics": false
   },
 
-  // ── Session ───────────────────────────────────────────────────────────────────
+  // --- Session ---
   "session": {
     "trust_all_worktrees": true
   }
