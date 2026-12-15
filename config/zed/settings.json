@@ -20,7 +20,10 @@
     "dark": "One Dark"
   },
 
-  // ── Layout (project panel stays on the left by default) ───────────────────────
+  // ── Layout ────────────────────────────────────────────────────────────────────
+  "project_panel": {
+    "dock": "left"
+  },
   "terminal": {
     "dock": "right"
   },
