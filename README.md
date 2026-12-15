@@ -11,6 +11,7 @@ Personal config files for macOS and Linux/WSL. Just configs — one script to sy
 | Neovim | LazyVim-based config |
 | Tmux | Terminal multiplexer (prefix: `Ctrl+a`) |
 | Ghostty | Terminal emulator (macOS) |
+| Zed | Code editor (`settings.json`, overrides only) |
 | Lazygit | Git TUI |
 | Git | Shared settings (`.gitconfig.local`) |
 | Claude Code | `statusline.sh` (settings + instructions are managed by gentle-ai) |
@@ -41,6 +42,7 @@ config/
   nvim/         # LazyVim config (plugins, keymaps, options)
   tmux/         # tmux.conf + keybindings.conf
   ghostty/      # config (macOS)
+  zed/          # settings.json
   lazygit/      # config.yml
   git/          # .gitconfig.local
   claude-code/  # statusline.sh

@@ -125,6 +125,9 @@ create_symlinks() {
         link "$DOTFILES_DIR/config/ghostty/config" "$HOME/.config/ghostty/config"
     fi
 
+    # zed: same path on macOS and Linux
+    link "$DOTFILES_DIR/config/zed/settings.json" "$HOME/.config/zed/settings.json"
+
     # Claude Code — only statusline.sh; settings.json and CLAUDE.md are
     # owned by gentle-ai and live in ~/.claude, not here.
     link "$DOTFILES_DIR/config/claude-code/statusline.sh"  "$HOME/.claude/statusline.sh"
