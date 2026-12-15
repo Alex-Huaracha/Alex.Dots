@@ -12,6 +12,7 @@ Personal config files for macOS and Linux/WSL. Just configs — one script to sy
 | Tmux | Terminal multiplexer (prefix: `Ctrl+a`) |
 | Ghostty | Terminal emulator (macOS) |
 | Zed | Code editor (`settings.json`, overrides only) |
+| Herdr | Terminal workspace for AI agents (prefix: `Ctrl+Space`) |
 | Lazygit | Git TUI |
 | Git | Shared settings (`.gitconfig.local`) |
 | Claude Code | `statusline.sh` (settings + instructions are managed by gentle-ai) |
@@ -43,6 +44,7 @@ config/
   tmux/         # tmux.conf + keybindings.conf
   ghostty/      # config (macOS)
   zed/          # settings.json
+  herdr/        # config.toml
   lazygit/      # config.yml
   git/          # .gitconfig.local
   claude-code/  # statusline.sh
